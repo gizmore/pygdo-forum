@@ -33,11 +33,7 @@ class board_crud(ForumStaffAccess, ForumPostForm, MethodCrud):
         board = self.crud_gdo()
         if Application.IS_HTTP:
             form.add_field(GDT_CSRF())
-        form.add_field((board or self.gdo_table()).column('board_name'))
-        form.add_field((board or self.gdo_table()).column('board_title'))
-        form.add_field((board or self.gdo_table()).column('board_threads_allowed'))
-        form.add_field((board or self.gdo_table()).column('board_icon'))
-        form.add_field((board or self.gdo_table()).column('board_permission'))
+        self.add_crud_fields(form, board)
         if board:
             parent = board.parent()
             form.add_field(
